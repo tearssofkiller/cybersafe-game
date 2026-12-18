@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CyberSafe — проверь свою цифровую безопасность</title>
+<style>
+:root{--bg:#08101f;--panel:#111d33;--panel2:#172642;--line:#263957;--text:#eef4ff;--muted:#a9bad3;--blue:#69a5ff;--cyan:#62e0d0;--orange:#ffc477;--red:#ff8585}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 15% 0%,#1b3761 0,transparent 42%),linear-gradient(145deg,#070d19,#0b1425 60%,#101b30);color:var(--text);font:16px/1.55 system-ui,-apple-system,Segoe UI,Arial,sans-serif}
+.wrap{width:min(920px,100%);margin:auto;padding:28px 18px 56px}
+.brand{display:flex;align-items:center;gap:12px;margin:0 0 24px;color:var(--blue);font-weight:800;letter-spacing:.16em;font-size:13px}
+.brand-mark{width:34px;height:34px;border:1px solid #4774ad;border-radius:11px;display:grid;place-items:center;background:#142b4c;font-size:18px}
+.panel{background:linear-gradient(160deg,rgba(20,35,60,.97),rgba(14,25,44,.97));border:1px solid var(--line);border-radius:24px;padding:clamp(22px,5vw,44px);box-shadow:0 24px 70px #0006}
+.kicker{color:var(--cyan);font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+h1{font-size:clamp(30px,5vw,48px);line-height:1.12;margin:14px 0}
+h2{font-size:clamp(22px,3vw,29px);line-height:1.2;margin:8px 0 14px}
+p{color:var(--muted)}
+.lead{font-size:18px;max-width:680px}
+.pills{display:flex;flex-wrap:wrap;gap:9px;margin:24px 0}
+.pill{border:1px solid #345075;background:#142744;color:#cfe0fa;border-radius:99px;padding:7px 12px;font-size:13px}
+button{font:inherit;cursor:pointer}
+.primary{border:0;border-radius:13px;padding:14px 22px;background:linear-gradient(110deg,#4288f5,#3973d8);color:white;font-weight:800;box-shadow:0 8px 24px #2865c455;transition:.18s}
+.primary:hover{transform:translateY(-2px);filter:brightness(1.1)}
+.secondary{border:1px solid #3b5275;border-radius:12px;padding:11px 16px;background:#142440;color:#dce9ff}
+.topline{display:flex;justify-content:space-between;gap:12px;align-items:center;color:var(--muted);font-size:14px}
+.track{height:8px;border-radius:20px;background:#263650;overflow:hidden;margin:13px 0 30px}
+.fill{height:100%;background:linear-gradient(90deg,var(--blue),var(--cyan));width:0;transition:width .3s}
+.tag{display:inline-block;color:var(--cyan);background:#123b40;border:1px solid #24605e;border-radius:99px;padding:5px 10px;font-size:12px;font-weight:700}
+.question{font-size:clamp(22px,3.3vw,30px);margin:18px 0}
+.context{background:#0d192c;border:1px solid #263957;border-radius:15px;padding:17px 19px;color:#d4e2f5;margin:18px 0}
+.answers{display:grid;gap:11px;margin-top:22px}
+.answer{display:flex;align-items:flex-start;text-align:left;gap:13px;width:100%;border:1px solid #304666;background:#14243d;color:var(--text);padding:15px;border-radius:14px;transition:.16s}
+.answer:hover:not(:disabled){border-color:var(--blue);background:#1b3152;transform:translateX(3px)}
+.answer:disabled{cursor:default;opacity:1}
+.letter{flex:0 0 28px;height:28px;display:grid;place-items:center;border-radius:9px;background:#263d60;color:#bcd8ff;font-weight:800}
+.answer.correct{border-color:#3a9d82;background:#12352f}
+.answer.wrong{border-color:#b56a6a;background:#3a2029}
+.feedback{margin-top:20px;padding:17px;border-radius:14px;background:#0d192c;border:1px solid var(--line)}
+.feedback.good{border-color:#347e6b}.feedback.bad{border-color:#875354}
+.feedback strong{display:block;margin-bottom:5px}
+.actions{display:flex;justify-content:flex-end;margin-top:18px}
+.result-score{font-size:clamp(54px,10vw,88px);font-weight:900;letter-spacing:-.06em;color:var(--cyan);line-height:1.1}
+.result-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin:22px 0}
+.metric{background:#0e1b30;border:1px solid var(--line);border-radius:15px;padding:16px}
+.metric-head{display:flex;justify-content:space-between;gap:8px;font-weight:700}
+.meter{height:7px;background:#263650;border-radius:10px;overflow:hidden;margin-top:11px}
+.meter span{display:block;height:100%;background:linear-gradient(90deg,#4c89ed,#62d9c6)}
+.advice-list{display:grid;gap:12px;margin:18px 0}
+.advice{padding:16px 18px;background:#0e1b30;border:1px solid var(--line);border-radius:14px}
+.advice h3{margin:0 0 6px;font-size:17px;color:#ffd18e}
+.advice p{margin:0}
+.note{font-size:13px;color:#91a5c1;margin-top:22px}
+.hidden{display:none!important}
+footer{text-align:center;color:#7187a6;font-size:12px;margin-top:20px}
+@media(max-width:540px){.wrap{padding:18px 12px 35px}.topline{font-size:12px}.panel{border-radius:18px}.answer{padding:13px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="brand"><div class="brand-mark">⌁</div> CYBERSAFE <span style="color:#8298b8;font-weight:500;letter-spacing:0"> / интерактивная диагностика</span></div>
+
+  <section class="panel" id="start">
+    <div class="kicker">Тренажёр цифровой безопасности</div>
+    <h1>Насколько уверенно ты ориентируешься в интернете?</h1>
+    <p class="lead">Пройди 10 ситуаций из повседневной цифровой жизни. Выбирай, как поступил(а) бы на самом деле: в конце ты увидишь результат по категориям и рекомендации, основанные на твоих ответах.</p>
+    <div class="pills"><span class="pill">10 ситуаций</span><span class="pill">5 категорий угроз</span><span class="pill">Персональные советы</span><span class="pill">Примерно 4–6 минут</span></div>
+    <div class="context"><strong>Как это работает</strong><br>Это учебный тренажёр, а не проверка личности. Ответы обрабатываются прямо в этой странице и никуда не отправляются.</div>
+    <button class="primary" id="startBtn">Начать тестирование →</button>
+  </section>
+
+  <section class="panel hidden" id="game">
+    <div class="topline"><span id="counter">Ситуация 1 из 10</span><span id="category" class="tag">Фишинг</span></div>
+    <div class="track"><div class="fill" id="progress"></div></div>
+    <div class="kicker">Представь ситуацию</div>
+    <h2 class="question" id="question"></h2>
+    <div class="context" id="scenario"></div>
+    <div class="answers" id="answers"></div>
+    <div id="feedback" class="feedback hidden" aria-live="polite"></div>
+    <div class="actions"><button class="primary hidden" id="nextBtn">Следующая ситуация →</button></div>
+  </section>
+
+  <section class="panel hidden" id="result">
+    <div class="kicker">Тестирование завершено</div>
+    <h1>Твой профиль цифровой безопасности</h1>
+    <div class="result-score" id="score">0/100</div>
+    <p id="summary"></p>
+    <h2 style="margin-top:30px">Результаты по категориям</h2>
+    <div class="result-grid" id="metrics"></div>
+    <h2>Твои персональные рекомендации</h2>
+    <p>Ниже — темы, в которых ответы показали, что стоит освежить знания.</p>
+    <div class="advice-list" id="advice"></div>
+    <div class="context" id="strength"></div>
+    <button class="primary" id="restartBtn">Пройти ещё раз ↻</button>
+    <p class="note">Результат показывает только ответы в этом тренажёре. Он не является полной оценкой реальной защищённости устройства или аккаунтов.</p>
+  </section>
+  <footer>CYBERSAFE · Учебный проект по информатике</footer>
+</div>
+
+<script>
+const questions = [
+ {cat:"Фишинг",title:"Сообщение с неожиданным призом",scene:"В мессенджере появляется сообщение: «Ты выиграл игровую валюту! Забери её по ссылке». Ты не участвовал(а) ни в каком розыгрыше.",answers:["Открою ссылку — вдруг правда повезло","Проверю источник и адрес сайта, а если сообщение подозрительное — не буду переходить","Введу логин и пароль, если это потребуется для получения приза","Перешлю сообщение друзьям, чтобы они тоже попробовали"],correct:1,why:"Неожиданные призы и просьбы перейти по ссылке — распространённый приём фишинга. Не вводи данные по ссылкам из таких сообщений; проверяй информацию через официальный сайт или приложение."},
+ {cat:"Пароли и аккаунты",title:"Один пароль для нескольких сервисов",scene:"Ты придумал(а) пароль, который легко запомнить, и используешь его для почты, игры и социальной сети.",answers:["Оставлю так: запоминать удобнее","Буду менять его только после того, как забуду","Создам уникальные пароли для важных аккаунтов и буду хранить их безопасно","Отправлю пароль другу, чтобы он сохранил его"],correct:2,why:"Если один сервис окажется скомпрометирован, повторно используемый пароль может поставить под угрозу и другие аккаунты. Используй разные пароли, а для их хранения можно применять надёжный менеджер паролей."},
+ {cat:"Персональные данные",title:"Незнакомец просит личную информацию",scene:"В игровом чате человек, с которым ты недавно познакомился(ась), спрашивает, в какой школе ты учишься и где живёшь.",answers:["Расскажу — мы же уже общаемся","Назову только улицу, без номера дома","Не буду сообщать такие сведения незнакомому человеку","Попрошу его сначала рассказать о себе, а потом отвечу"],correct:2,why:"Сведения о школе, адресе, маршрутах и расписании могут помочь определить, где тебя найти. Не делись ими с незнакомцами; если собеседник давит или пугает, прекрати общение и обратись к взрослому, которому доверяешь."},
+ {cat:"Социальная инженерия",title:"Друг просит код подтверждения",scene:"Тебе пишет знакомый: «Срочно пришли код, который сейчас придёт тебе в SMS. Мне нужно войти».",answers:["Отправлю — это же мой знакомый","Не отправлю код и свяжусь с другом другим способом, чтобы проверить сообщение","Пришлю код, если он объяснит зачем","Отправлю только часть кода"],correct:1,why:"Коды подтверждения предназначены только для тебя. Даже если сообщение пришло с аккаунта знакомого, его учётная запись могла попасть в чужие руки. Проверь просьбу через другой канал связи."},
+ {cat:"Безопасность устройств",title:"Подозрительная установка",scene:"На неизвестном сайте предлагают скачать популярную программу, но установщик просит отключить защиту устройства.",answers:["Отключу защиту, раз программа этого требует","Скачаю файл и попрошу друга проверить его","Не буду устанавливать файл и поищу программу на официальном сайте","Запущу установщик, чтобы посмотреть, что будет"],correct:2,why:"Просьба отключить защиту — серьёзный повод остановиться. Скачивай программы из официальных магазинов и с сайтов разработчиков, не обходи предупреждения системы безопасности."},
+ {cat:"Фишинг",title:"Ссылка якобы от службы поддержки",scene:"Приходит письмо: «Ваш аккаунт будет заблокирован через час. Подтвердите пароль по ссылке». Ты не запрашивал(а) никаких изменений.",answers:["Нажму на ссылку из письма","Ответу на письмо и отправлю пароль","Открою сервис привычным способом — через официальное приложение или введённый вручную адрес — и проверю уведомления там","Перешлю письмо знакомым"],correct:2,why:"Срочность и угроза блокировки часто используются, чтобы заставить человека действовать не думая. Не пользуйся ссылкой из письма: самостоятельно открой официальный сервис и проверь уведомления."},
+ {cat:"Персональные данные",title:"Публикация фотографии",scene:"Ты хочешь выложить фотографию с прогулки. На ней видны номер дома и табличка с названием улицы.",answers:["Опубликую как есть — это обычная фотография","Перед публикацией проверю, не раскрывает ли фото адрес или другие личные сведения","Добавлю геометку, чтобы друзьям было проще найти место","Укажу в подписи, где именно я нахожусь сейчас"],correct:1,why:"Фотографии могут раскрывать больше, чем кажется: адреса, документы, школьные эмблемы, геометки и привычные маршруты. Перед публикацией проверь фон и настройки аудитории."},
+ {cat:"Пароли и аккаунты",title:"Дополнительная защита",scene:"В настройках почты доступна двухфакторная аутентификация. Она требует дополнительного подтверждения при входе.",answers:["Не буду включать: пароль и так надёжный","Включу дополнительную защиту и сохраню резервные способы восстановления","Отключу пароль, чтобы вход был быстрее","Передам коды подтверждения близкому другу"],correct:1,why:"Двухфакторная аутентификация добавляет второй этап проверки и помогает защитить аккаунт, даже если пароль стал известен кому-то ещё. Резервные коды храни отдельно и никому не передавай."},
+ {cat:"Социальная инженерия",title:"Необычная просьба от знакомого",scene:"С аккаунта одноклассника приходит сообщение с просьбой срочно перевести деньги. Стиль общения кажется непривычным.",answers:["Сразу переведу, чтобы помочь","Спрошу в том же чате, всё ли точно","Позвоню или лично уточню у одноклассника, действительно ли он отправлял просьбу","Отправлю небольшую сумму для проверки"],correct:2,why:"Чужой аккаунт могут использовать для обмана знакомых. Перед денежными переводами или необычными просьбами проверь их по другому каналу связи. Не торопись из-за давления и срочности."},
+ {cat:"Безопасность устройств",title:"Обновление системы",scene:"Телефон предлагает установить обновление операционной системы. Ты откладывал(а) его уже несколько недель.",answers:["Буду откладывать — обновления ничего не меняют","Установлю обновление через настройки устройства, когда смогу выделить время и подключиться к надёжной сети","Скачаю файл обновления с первого попавшегося сайта","Попрошу незнакомца из чата установить его удалённо"],correct:1,why:"Обновления часто закрывают обнаруженные уязвимости и исправляют ошибки. Устанавливай их через настройки устройства или официальный магазин приложений."}
+];
+
+const adviceText = {
+ "Фишинг":"Проверяй неожиданные ссылки и сообщения. Не вводи пароль после перехода из письма или чата; самостоятельно открывай официальный сайт или приложение.",
+ "Пароли и аккаунты":"Используй уникальные пароли для важных сервисов, включи двухфакторную аутентификацию и никому не сообщай коды подтверждения.",
+ "Персональные данные":"Перед публикацией фото и сообщений проверяй, не раскрывают ли они адрес, школу, геолокацию, документы или другие личные сведения.",
+ "Социальная инженерия":"Не поддавайся на срочность и давление. Проверяй необычные просьбы знакомых через другой канал связи и не передавай секретные коды.",
+ "Безопасность устройств":"Устанавливай программы только из официальных источников, не отключай защиту по просьбе неизвестного сайта и своевременно обновляй систему."
+};
+
+let order=[],index=0,answers=[],locked=false;
+const $=id=>document.getElementById(id);
+function shuffle(a){let b=[...a];for(let i=b.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b}
+function show(id){["start","game","result"].forEach(x=>$(x).classList.toggle("hidden",x!==id))}
+function start(){order=shuffle(questions.map((_,i)=>i));index=0;answers=[];show("game");render()}
+function render(){
+ locked=false;
+ const q=questions[order[index]];
+ $("counter").textContent=`Ситуация ${index+1} из ${order.length}`;
+ $("category").textContent=q.cat;
+ $("progress").style.width=`${index/order.length*100}%`;
+ $("question").textContent=q.title;
+ $("scenario").textContent=q.scene;
+ $("feedback").className="feedback hidden";
+ $("nextBtn").classList.add("hidden");
+ $("nextBtn").textContent=index===order.length-1?"Посмотреть результат →":"Следующая ситуация →";
+ const letters=["А","Б","В","Г"];
+ $("answers").innerHTML="";
+ q.answers.forEach((a,i)=>{
+   const b=document.createElement("button");b.className="answer";
+   const l=document.createElement("span");l.className="letter";l.textContent=letters[i];
+   const t=document.createElement("span");t.textContent=a;
+   b.append(l,t);b.addEventListener("click",()=>choose(i));$("answers").append(b);
+ });
+}
+function choose(choice){
+ if(locked)return;locked=true;
+ const q=questions[order[index]],correct=choice===q.correct;
+ answers.push({cat:q.cat,correct});
+ [...$("answers").children].forEach((b,i)=>{
+   b.disabled=true;
+   if(i===q.correct)b.classList.add("correct");
+   else if(i===choice)b.classList.add("wrong");
+ });
+ const f=$("feedback");f.className="feedback "+(correct?"good":"bad");
+ f.innerHTML=`<strong>${correct?"Верно! Хорошее решение.":"Не самый безопасный выбор."}</strong><span>${q.why}</span>`;
+ $("nextBtn").classList.remove("hidden");
+ $("progress").style.width=`${(index+1)/order.length*100}%`;
+}
+function finish(){
+ const totals={},scores={};
+ answers.forEach(a=>{totals[a.cat]=(totals[a.cat]||0)+1;scores[a.cat]=(scores[a.cat]||0)+(a.correct?1:0)});
+ const totalCorrect=answers.filter(a=>a.correct).length,score=Math.round(totalCorrect/answers.length*100);
+ $("score").textContent=score+"/100";
+ $("summary").textContent=score>=85?"Отличная работа: в этих ситуациях ты чаще выбирал(а) безопасные действия. Продолжай применять эти привычки.":score>=60?"Хорошая основа уже есть. Посмотри, в каких категориях можно укрепить знания.":"Это полезная отправная точка: рекомендации ниже помогут понять, какие темы стоит повторить.";
+ $("metrics").innerHTML="";
+ Object.keys(totals).forEach(cat=>{
+   const pct=Math.round(scores[cat]/totals[cat]*100);
+   const div=document.createElement("div");div.className="metric";
+   div.innerHTML=`<div class="metric-head"><span>${cat}</span><span>${pct}%</span></div><div class="meter"><span style="width:${pct}%"></span></div><p style="font-size:13px;margin:8px 0 0">${scores[cat]} из ${totals[cat]} верно</p>`;
+   $("metrics").append(div);
+ });
+ const weak=Object.keys(totals).filter(cat=>scores[cat]/totals[cat]<1);
+ $("advice").innerHTML="";
+ if(weak.length===0){$("advice").innerHTML='<div class="advice"><h3>Все категории пройдены без ошибок</h3><p>Это отличный результат в рамках данного теста. Для закрепления знаний продолжай проверять источники сообщений, защищать аккаунты и бережно относиться к личным данным.</p></div>'}
+ else weak.forEach(cat=>{
+   const d=document.createElement("div");d.className="advice";
+   d.innerHTML=`<h3>${cat}</h3><p>${adviceText[cat]}</p>`;$("advice").append(d);
+ });
+ const best=Object.keys(totals).sort((a,b)=>scores[b]/totals[b]-scores[a]/totals[a])[0];
+ $("strength").innerHTML=`<strong>Твоя сильная сторона: ${best}</strong><br>В этой категории у тебя лучший результат среди проверенных тем. Помни: тест охватывает только несколько учебных сценариев и не гарантирует полной безопасности в интернете.`;
+ show("result");
+}
+$("startBtn").addEventListener("click",start);
+$("nextBtn").addEventListener("click",()=>{index++;if(index<order.length)render();else finish()});
+$("restartBtn").addEventListener("click",()=>{show("start")});
+</script>
+</body>
+</html>
